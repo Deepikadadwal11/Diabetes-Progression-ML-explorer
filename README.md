@@ -1,49 +1,116 @@
-# Diabetes Progression — ML Explorer
+# 📊 Diabetes Progression ML Explorer
 
-An end-to-end machine-learning mini-project that compares regression algorithms on scikit-learn's built-in diabetes dataset and provides an interactive prediction interface.
+An interactive Machine Learning dashboard developed using Python and Streamlit to analyze diabetes progression data, compare regression algorithms, and generate predictions.
 
-> **Important:** This is an educational ML demonstration, not a medical tool. Outputs must not be used for diagnosis or treatment decisions.
+## 🚀 Project Overview
 
-## Features
-- Loads a real, built-in scikit-learn dataset (442 samples, 10 baseline features).
-- Reproducible 80/20 train-test split.
-- Trains and compares Ridge Regression, Random Forest and Gradient Boosting.
-- Reports MAE, RMSE and R² on held-out test data.
-- Selects the lowest-RMSE model for interactive predictions.
-- Visualizes permutation feature importance.
+The Diabetes Progression ML Explorer is an educational machine learning project that uses the built-in Diabetes dataset from Scikit-learn.
 
-## Run locally
-Python 3.10+ recommended.
+It trains and evaluates three regression algorithms and provides an interactive dashboard for model comparison, individual predictions, and feature importance analysis.
 
-```bash
-python -m venv .venv
-# Windows:
-.venv\Scripts\activate
-# macOS/Linux:
-source .venv/bin/activate
+## ✨ Key Features
 
-pip install -r requirements.txt
-streamlit run app.py
-```
+- Interactive and professional Streamlit dashboard
+- Dataset exploration and preprocessing
+- Training and evaluation of three ML models
+- Model performance comparison
+- Actual vs Predicted visualization
+- Individual progression score prediction
+- MAE, RMSE and R² evaluation metrics
+- Permutation-based feature importance
+- Downloadable prediction results in CSV format
+- Downloadable model comparison report
 
-The dataset is bundled with scikit-learn, so no manual dataset download is required.
+## 🤖 Machine Learning Algorithms
 
-## Tech stack
-Python, pandas, NumPy, scikit-learn, Matplotlib, Streamlit.
+1. Ridge Regression
+2. Random Forest Regressor
+3. Gradient Boosting Regressor
 
-## Suggested GitHub description
-Interactive machine-learning dashboard comparing regression models with evaluation metrics, feature-importance analysis and a live prediction interface.
+## 📂 Dataset Information
 
-## Resume bullet (use after running and verifying)
-**Diabetes Progression ML Explorer | Python, Scikit-learn, Streamlit**
-- Built an interactive regression dashboard comparing Ridge, Random Forest and Gradient Boosting models using MAE, RMSE and R².
-- Implemented a reproducible train-test pipeline, model selection by RMSE, and permutation-based feature-importance visualization.
+Dataset: Scikit-learn Diabetes Dataset
 
-## Project structure
-```
-diabetes_progression_ml/
+- Total samples: 442
+- Input features: 10
+- Training data: 80%
+- Testing data: 20%
+- Random state: 42
+
+## 🛠️ Technologies Used
+
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- Matplotlib
+- Streamlit
+
+## 📈 Model Evaluation
+
+The models are evaluated using:
+
+| Metric | Purpose |
+|---|---|
+| MAE | Mean Absolute Error |
+| RMSE | Root Mean Squared Error |
+| R² | Coefficient of Determination |
+
+The dashboard compares model performance and identifies the best-performing model based on the lowest RMSE.
+
+## 📁 Project Structure
+
+```text
+Diabetes-Progression-ML-explorer/
+│
 ├── app.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
 ```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Deepikadadwal11/Diabetes-Progression-ML-explorer.git
+```
+
+### 2. Open the project folder
+
+```bash
+cd Diabetes-Progression-ML-explorer
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The dashboard will open in your web browser.
+
+## 🎯 Project Objective
+
+The objective is to demonstrate practical implementation of regression algorithms, model evaluation, predictive analytics, and interactive data visualization using Python.
+
+## ⚠️ Disclaimer
+
+This project is developed strictly for educational and machine learning demonstration purposes. The predictions are estimates of the dataset's progression measure and must not be used for medical diagnosis or treatment decisions.
+
+## 👩‍💻 Developer
+
+**Deepika Dadwal**
+
+GitHub: [Deepikadadwal11](https://github.com/Deepikadadwal11)
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository!
