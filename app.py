@@ -33,12 +33,15 @@ def train_models():
     for name, model in models.items():
         model.fit(X_train, y_train)
         pred = model.predict(X_test)
+        predictions = pred
         scores.append({"Model": name, "MAE": mean_absolute_error(y_test, pred),
                        "RMSE": mean_squared_error(y_test, pred) ** 0.5, "R²": r2_score(y_test, pred)})
         fitted[name] = model
-    return X, y, names, X_test, y_test, fitted, pd.DataFrame(scores)
+    return X, y, names, X_test, y_test, fitted, pd.DataFrame(scores), {
+        name: model.predict(X_test) for name, model in fitted.items()
+    }
 
-X, y, features, X_test, y_test, models, results = train_models()
+X, y, features, X_test, y_test, models, results, all_predictions= train_models()
 best_name = results.sort_values("RMSE").iloc[0]["Model"]
 best_model = models[best_name]
 
@@ -63,6 +66,24 @@ with tab1:
     ax.set_title("Model comparison")
     ax.tick_params(axis="x", rotation=15)
     st.pyplot(fig)
+    st.subheader("Actual vs Predicted Values")
+
+    fig2, ax2 = plt.subplots()
+
+    pred = all_predictions[best_name]
+
+    ax2.scatter(y_test, pred, alpha=0.7)
+    ax2.plot(
+        [y_test.min(), y_test.max()],
+        [y_test.min(), y_test.max()],
+        linestyle="--"
+    )
+
+    ax2.set_xlabel("Actual Values")
+    ax2.set_ylabel("Predicted Values")
+    ax2.set_title(f"Actual vs Predicted - {best_name}")
+
+    st.pyplot(fig2)
     st.info(f"Selected model: **{best_name}** (lowest test RMSE). Metrics are from a fixed hold-out split.")
 
 with tab2:
@@ -78,6 +99,19 @@ with tab2:
         row = pd.DataFrame([values], columns=features)
         prediction = float(best_model.predict(row)[0])
         st.metric("Predicted progression measure", f"{prediction:.1f}")
+        result_df = pd.DataFrame({
+            "Predicted Progression": [prediction],
+            "Selected Model": [best_name]
+        })
+
+        csv = result_df.to_csv(index=False).encode("utf-8")
+
+        st.download_button(
+            label="Download Prediction Result",
+            data=csv,
+            file_name="diabetes_prediction.csv",
+            mime="text/csv"
+        )
         st.caption("This is a model estimate on the dataset's target scale, not a diagnosis, health risk score, or treatment recommendation.")
 
 with tab3:
